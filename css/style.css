@@ -1,0 +1,111 @@
+/* Parseh Festival – homepage test build. Design frame: 1440 px wide (Figma P-Desktop-Homepage-v2).
+   Every block is absolutely positioned in design pixels and the whole page is scaled to the viewport width. */
+@font-face{font-family:"Mont";font-weight:300;src:local("Mont Light"),local("Mont-Light"),url("../fonts/Mont-Light.woff2") format("woff2")}
+@font-face{font-family:"Mont";font-weight:400;src:local("Mont Regular"),local("Mont-Regular"),local("Mont"),url("../fonts/Mont-Regular.woff2") format("woff2")}
+@font-face{font-family:"Mont";font-weight:600;src:local("Mont SemiBold"),local("Mont-SemiBold"),url("../fonts/Mont-SemiBold.woff2") format("woff2")}
+@font-face{font-family:"Mont";font-weight:700;src:local("Mont Bold"),local("Mont-Bold"),url("../fonts/Mont-Bold.woff2") format("woff2")}
+
+:root{
+  --cyan:#00ffff; --cyan2:#00e5ff; --black:#000; --white:#fff; --paper:#d9d9d9; --line:#2b2b2b; --ph:#141414;
+  /* ASSUMPTION: header bar behind logo/nav (Figma "Rectangle 16", 1342x73, black). Set to transparent if the bar is not wanted. */
+  --header-bar:#000;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#000;scroll-behavior:auto}
+body{background:#000;color:#fff;font-family:"Mont","Montserrat",system-ui,sans-serif;font-weight:400;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+#viewport{position:relative;width:100%;overflow:hidden}
+#page{position:absolute;left:0;top:0;width:1440px;transform-origin:0 0}
+.sec{position:relative;width:1440px;overflow:hidden;background:#000}
+.a{position:absolute}
+.nw{white-space:nowrap}
+.w300{font-weight:300}.w400{font-weight:400}.w600{font-weight:600}.w700{font-weight:700}
+.up{text-transform:uppercase}
+
+/* ---------- asset slots (image placeholders until the real files are dropped into /assets) ---------- */
+.slot{overflow:hidden;background:var(--ph)}
+.slot::before{content:"";position:absolute;inset:0;background:
+  linear-gradient(to top right,transparent calc(50% - .6px),var(--line) calc(50% - .6px),var(--line) calc(50% + .6px),transparent calc(50% + .6px)),
+  linear-gradient(to bottom right,transparent calc(50% - .6px),var(--line) calc(50% - .6px),var(--line) calc(50% + .6px),transparent calc(50% + .6px))}
+.slot::after,.vslot::after{content:attr(data-label);position:absolute;left:12px;bottom:10px;font:600 10px/14px "Mont","Montserrat",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#808080;white-space:nowrap}
+.slot img,.vslot img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.slot img{object-fit:cover}
+.vslot img{object-fit:contain}
+.slot.ok::before,.slot.ok::after,.vslot.ok::after{display:none}
+.slot.ok{background:none}
+.vslot::after{display:none}
+.debug .vslot:not(.ok){outline:1px dashed #808080}
+.debug .vslot:not(.ok)::after{display:block}
+
+/* ---------- header (inside hero, as in the design) ---------- */
+.bar{background:var(--header-bar)}
+.nav{font-size:20px;line-height:16px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;color:#fff}
+.burger i{position:absolute;left:0;width:27.6px;height:5px;background:#fff}
+
+/* ---------- buttons ---------- */
+.btn{position:absolute;height:80px;display:flex;align-items:center;justify-content:space-between;padding:0 24px 0 32px;font-size:16px;letter-spacing:.08em;text-transform:uppercase;line-height:1;white-space:nowrap}
+.btn svg{display:block;width:32px;height:32px}
+.btn.k{background:#000;color:var(--cyan)}
+.btn.k2{background:#000;color:var(--cyan2)}
+.btn.w{background:#fff;color:var(--cyan)}
+
+
+/* ---------- hero ---------- */
+.hero-img{display:block;max-width:none;pointer-events:none}
+.fill{display:block;width:100%;height:100%}
+.hero-nav{display:flex;justify-content:space-between}
+.hero-nav .nav{position:relative}
+.cue-link svg{position:absolute;left:10px;top:12px;width:23px;height:19px}
+a:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
+.scrollcue{transform:rotate(90deg)}
+
+/* ---------- about ---------- */
+.edition{font-size:11px;line-height:16px;letter-spacing:.08em;text-transform:uppercase;color:#fff}
+.h42{font-size:42px;line-height:40px;letter-spacing:-.01em;font-weight:700;text-transform:uppercase}
+.poly{background:var(--paper)}
+.about-p{font-family:"Montserrat","Mont",sans-serif;font-size:22px;line-height:27px;letter-spacing:.01em;text-align:justify;color:#000;font-weight:400}
+.bracket svg{display:block;width:100%;height:100%}
+
+/* ---------- team cards ---------- */
+.card{position:absolute;width:221px;height:336px;background:var(--paper);color:#000;overflow:hidden}
+.card .ph{position:absolute;left:0;top:0;width:221px;height:247px;overflow:hidden;background:var(--ph)}
+.card .ph .slot{}
+.card .nm{position:absolute;left:7px;top:260px;width:150px;font-size:24px;line-height:22px}
+.card .rl{position:absolute;left:8px;top:307px;font-family:"Montserrat","Mont",sans-serif;font-size:15px;line-height:22px;white-space:nowrap}
+.card .gl{position:absolute;left:162px;top:268px;width:34px;height:38px}
+
+/* ---------- call for entries ---------- */
+.cfe-card{position:absolute;width:380px;height:621px;overflow:hidden;background:var(--ph);isolation:isolate}
+.cfe-card .slot{}
+.cfe-lab{font-size:28px;line-height:24px;text-align:center;color:#fff;z-index:3}
+.cfe-card::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to bottom,rgba(0,0,0,0) 45%,#000 80%);pointer-events:none}
+.cfe-card .ci{z-index:2}
+
+/* ---------- programme ---------- */
+.row{position:absolute;left:0;width:443px;height:64px;border-top:1px solid var(--line)}
+.row span{position:absolute;left:0;top:18px;font-size:20px;line-height:28px;white-space:nowrap}
+.row svg{position:absolute;left:356px;top:23px;width:23px;height:19px;color:var(--cyan)}
+
+/* ---------- news ---------- */
+.track{position:absolute;left:0;top:0;width:100%;height:100%;}
+.ncard{position:absolute;top:256px;width:397px;height:371px;background:#000;color:#fff;overflow:hidden}
+.ncard .ph{position:absolute;left:0;top:0;width:397px;height:257px;overflow:hidden;background:var(--ph)}
+.ncard .ph .slot{position:absolute}
+.ncard .dt{position:absolute;left:19px;top:274px;font-size:10px;line-height:13px;letter-spacing:.08em;font-weight:700;text-transform:uppercase;color:var(--cyan)}
+.ncard .hd{position:absolute;left:19px;top:294px;width:367px;font-size:var(--news-size,20px);line-height:28.5px;letter-spacing:-.01em;font-weight:400;max-height:58px;overflow:hidden}
+.nbtn{position:absolute;width:45px;height:38px;background:#000;display:flex;align-items:center;justify-content:center}
+.nbtn svg{width:23px;height:19px}
+
+/* ---------- contact ---------- */
+.lab{font-size:11px;line-height:16px;letter-spacing:.08em;text-transform:uppercase;color:#9a9a9a;white-space:nowrap}
+.val{font-size:11px;line-height:16px;letter-spacing:.08em;text-transform:uppercase;color:#fff;white-space:nowrap}
+.val a{} 
+
+
+/* wordmark fallback until the real logo SVGs are added */
+.vslot.fb:not(.ok)::before{content:attr(data-fb);position:absolute;left:0;top:50%;transform:translateY(-50%);font-weight:400;letter-spacing:.12em;color:#fff;line-height:1;font-size:calc(var(--fs,40) * 1px);white-space:pre}
+.vslot.fb[data-ml]:not(.ok)::before{letter-spacing:0;line-height:1.08;white-space:pre}
+
+.fbwrap{position:absolute;inset:0;pointer-events:none}
+.vslot.ok .fbwrap{display:none}

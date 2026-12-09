@@ -1,0 +1,51 @@
+# Parseh Festival – homepage test build
+
+Open `index.html` in a browser (Chrome/Edge/Safari). No build step, no dependencies.
+Press **D** on the page to outline every asset that is still missing.
+
+## How it works
+- The page is the Figma frame `P-Desktop-Homepage-v2` (1440 × 7657) rebuilt with absolute positions in design pixels,
+  then scaled to the browser width, so it matches the design at every desktop width.
+- Effects: reveal-on-scroll, slow image parallax, banner lettering drifting with scroll, news row moving with scroll
+  (arrows step it), card-image zoom, button/arrow/list hover states.
+- Mont: installed copies are used automatically (`local("Mont …")`). Or put `Mont-Light/Regular/SemiBold/Bold.woff2` in `/fonts`.
+  Montserrat (Google Fonts) is the fallback.
+
+## Images already in /assets (PREVIEW QUALITY)
+These were cut from the 484 px-wide overview JPG, with text/brackets removed and a little grain added, so the test build looks complete.
+They are soft. Replace them with real Figma exports using the same file names (same sizes as the table below):
+hero-photo.jpg, about-bg.jpg, team-hoda.jpg, team-majid.jpg, cfe-1/2/3.jpg, programme-still.jpg, news-1…5.jpg.
+
+## Still missing (page shows a placeholder or a plain-text stand-in until you add them)
+Raster: banner1-bg.jpg (1446×568), banner2-bg.jpg (1493×586), hero-overlay.png (1486×584), team-overlay.png (1440×1440, shown at 20 %).
+Vector (export as SVG, outline text on):
+| File | Size | Figma node |
+|---|---|---|
+| logo.svg | 253×62 | Hero logo "PĀRSEH" |
+| logo-header.svg | 124×47 | Header logo (Group 42) |
+| logo-footer.svg | 299×195 | Contact logo lock-up |
+| banner1-lettering.svg | 829×354 | Banner 1 "Group 46" (large PĀRSEH + date/city text) |
+| banner1-mark.svg | 395×98 | Banner 1 white flag shape |
+| banner2-lettering.svg | 1195×365 | Banner 2 "Asset 2 1" (all text, white horse-head shape, brackets) |
+| team-glyph.svg | 34×38 | Black mark on each team card |
+| cfe-icon-1.svg | 60×41 | Call for Entries card 1 icon |
+| cfe-icon-3.svg | 70×41 | Call for Entries card 3 icon |
+| programme-icon.svg | 101×76 | Mark next to "PROGRAMMES" |
+Until the SVGs exist, simple stand-ins (plain text, rough shapes) are drawn so the layout reads correctly. Once an SVG loads, its stand-in disappears automatically.
+
+## Taken from the overview image (no longer guesses)
+White News section with black cards and cyan dates; cyan straight arrows and white brackets in Programme; Contact text; full About paragraph; banner 2 text.
+
+## Still inferred
+Exact font sizes in Programme/News/Contact (Mont is narrower than the Montserrat fallback; news headlines use 20 px via `--news-size`),
+the Programme photo-mask edge points, and the black header bar colour (`--header-bar`).
+
+
+## Hero (updated; replaces the older hero entries above)
+- assets/Hero_photo.jpg
+- assets/Persian_Typography.png
+- assets/pf_logo.svg (cropped, white)
+- assets/pf_wordmark.svg (wordmark paths taken from pf_logo.svg)
+
+## Static build
+All animations, scroll effects, hover effects and transitions were removed. Layout, scaling and the news arrows (instant stepping) remain.
