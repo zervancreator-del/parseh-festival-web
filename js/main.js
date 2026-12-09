@@ -14,6 +14,7 @@
     page.style.left = ((w - DESIGN_W * k) / 2) + 'px';
     vp.style.height = (page.offsetHeight * k) + 'px';
     fitHero();
+    fitAbout();
   }
 
   /* ---- hero: scale the 1440x960 design to the screen, photo covers the whole hero ---- */
@@ -30,6 +31,14 @@
     heroPhoto.style.height = (1079 * c) + 'px';
     heroPhoto.style.left = ((W - 1440 * c) / 2 - 243 * c) + 'px';
     heroPhoto.style.top = (-extra * FOCUS_Y - 118 * c) + 'px';
+  }
+
+  /* ---- about: scale the 1440x1206 frame so it is always fully visible (width or screen height decides) ---- */
+  var about = document.getElementById('about');
+  var ABOUT_MIN_H = 700; /* on very short windows the section may be taller than the screen rather than get unreadably small */
+  function fitAbout() {
+    var W = document.documentElement.clientWidth, H = Math.max(window.innerHeight, ABOUT_MIN_H);
+    about.style.setProperty('--s', Math.min(W / 1440, H / 1206).toFixed(4));
   }
 
   document.querySelectorAll('.vslot.fb').forEach(function (el) { el.style.setProperty('--fs', el.getAttribute('data-fs')); });

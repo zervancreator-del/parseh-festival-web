@@ -20,7 +20,7 @@ a{color:inherit;text-decoration:none}
 .sec{position:relative;width:1440px;overflow:hidden;background:var(--bg,#000);box-shadow:0 0 0 100vmax var(--bg,#000);clip-path:inset(0 -100vmax)}
 .a{position:absolute}
 .nw{white-space:nowrap}
-.w300{font-weight:300}.w400{font-weight:400}.w600{font-weight:600}.w700{font-weight:700}
+.w300{font-weight:300}.w400{font-weight:400}.w500{font-weight:500}.w600{font-weight:600}.w700{font-weight:700}
 .up{text-transform:uppercase}
 
 /* ---------- asset slots (image placeholders until the real files are dropped into /assets) ---------- */
@@ -44,8 +44,8 @@ a{color:inherit;text-decoration:none}
 .burger i{position:absolute;left:0;width:27.6px;height:5px;background:#fff}
 
 /* ---------- buttons ---------- */
-.btn{position:absolute;height:80px;display:flex;align-items:center;justify-content:space-between;padding:0 24px 0 32px;font-size:16px;letter-spacing:.08em;text-transform:uppercase;line-height:1;white-space:nowrap}
-.btn svg{display:block;width:32px;height:32px}
+.btn{position:absolute;height:80px;display:flex;align-items:center;justify-content:space-between;padding:0 26px 0 32px;font-size:16px;letter-spacing:.08em;text-transform:uppercase;line-height:1;white-space:nowrap}
+.btn svg{display:block;width:27px;height:23px}
 .btn.k{background:#000;color:var(--cyan)}
 .btn.k2{background:#000;color:var(--cyan2)}
 .btn.w{background:#fff;color:var(--cyan)}
@@ -64,15 +64,21 @@ a{color:inherit;text-decoration:none}
 .hburger{position:absolute;right:9px;top:25px;width:28px;height:24px}
 .stage{pointer-events:none;position:absolute;left:calc(3.82% - 55px * var(--s));bottom:0;width:1440px;height:960px;transform:scale(var(--s));transform-origin:0 100%}
 .cue-link{z-index:2;position:absolute;right:calc(3% + 10px * var(--s));bottom:calc(38px * var(--s));width:44px;height:44px;transform:scale(var(--s));transform-origin:100% 100%}
-.cue-link svg{position:absolute;left:10px;top:12px;width:23px;height:19px}
+.cue-link svg{position:absolute;left:8px;top:10px;width:27px;height:23px}
 a:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
 .scrollcue{transform:rotate(90deg)}
 
-/* ---------- about ---------- */
+/* ---------- about: fluid, the whole 1440x1206 frame is always visible ----------
+   --s = min(width/1440, screen height/1206) is set in main.js. The frame is a 1440x1206 stage scaled by --s and
+   centred; the section is exactly as tall as the scaled stage, and the black background runs edge to edge. */
+.about{--s:1;position:relative;width:100%;height:calc(1206px * var(--s));overflow:hidden;background:#000}
+.about-stage{position:absolute;left:50%;top:0;width:1440px;height:1206px;margin-left:-720px;transform:scale(var(--s));transform-origin:50% 0}
+.pimg{position:absolute;display:block;max-width:none;pointer-events:none}
 .edition{font-size:11px;line-height:16px;letter-spacing:.08em;text-transform:uppercase;color:#fff}
 .h42{font-size:42px;line-height:40px;letter-spacing:-.01em;font-weight:700;text-transform:uppercase}
-.poly{background:var(--paper)}
-.about-p{font-family:"Montserrat","Mont",sans-serif;font-size:22px;line-height:27px;letter-spacing:.01em;text-align:justify;color:#000;font-weight:400}
+.about-p{font-family:"Montserrat","Mont",sans-serif;font-size:22px;line-height:27px;letter-spacing:.01em;color:#000;font-weight:400}
+.about-p span{display:block;white-space:nowrap;text-align:justify;text-align-last:justify}
+.about-p span:last-child{text-align-last:left}
 .bracket svg{display:block;width:100%;height:100%}
 
 /* ---------- team cards ---------- */
@@ -93,7 +99,7 @@ a:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
 /* ---------- programme ---------- */
 .row{position:absolute;left:0;width:443px;height:64px;border-top:1px solid var(--line)}
 .row span{position:absolute;left:0;top:18px;font-size:20px;line-height:28px;white-space:nowrap}
-.row svg{position:absolute;left:356px;top:23px;width:23px;height:19px;color:var(--cyan)}
+.row svg{position:absolute;left:354px;top:21px;width:27px;height:23px;color:var(--cyan)}
 
 /* ---------- news ---------- */
 .track{position:absolute;left:0;top:0;width:100%;height:100%;}
@@ -103,7 +109,7 @@ a:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
 .ncard .dt{position:absolute;left:19px;top:274px;font-size:10px;line-height:13px;letter-spacing:.08em;font-weight:700;text-transform:uppercase;color:var(--cyan)}
 .ncard .hd{position:absolute;left:19px;top:294px;width:367px;font-size:var(--news-size,20px);line-height:28.5px;letter-spacing:-.01em;font-weight:400;max-height:58px;overflow:hidden}
 .nbtn{position:absolute;width:45px;height:38px;background:#000;display:flex;align-items:center;justify-content:center}
-.nbtn svg{width:23px;height:19px}
+.nbtn svg{width:27px;height:23px}
 
 /* ---------- contact ---------- */
 .lab{font-size:11px;line-height:16px;letter-spacing:.08em;text-transform:uppercase;color:#9a9a9a;white-space:nowrap}

@@ -7,15 +7,14 @@
 <meta name="description" content="Parseh is a traveling festival dedicated to experimental film, video art, and sound.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- Montserrat is only a fallback for machines without Mont installed -->
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
 <!-- icon sprite -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-arrow" viewBox="0 0 32 32"><path d="M4 16.33H26.67M26.67 16.33L17.33 7M26.67 16.33L17.33 25" fill="none" stroke="currentColor" stroke-width="3"/></symbol>
-  <symbol id="i-arrow-s" viewBox="0 0 23 19"><path d="M0 9.33H22.67M22.67 9.33L13.33 0M22.67 9.33L13.33 18.67" fill="none" stroke="currentColor" stroke-width="3"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 27 23"><path d="M1.5 11.4547H24.1667M14.8333 20.788L24.1667 11.4547L14.8333 2.12134" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/></symbol>
   <symbol id="i-arrow-t" viewBox="0 0 23 19"><path d="M0 9.33H22.67M22.67 9.33L13.33 0M22.67 9.33L13.33 18.67" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
   <symbol id="i-hand" viewBox="0 0 692 252"><path fill-rule="evenodd" d="M691 130L690 114L685 108L611 111L563 91L541 77L522 73L441 24L414 0L399 6L395 12L404 27L460 66L512 91L512 101L460 102L447 109L442 124L402 123L395 128L387 128L383 123L371 123L363 128L349 125L315 127L285 124L230 124L202 128L199 124L188 125L185 122L166 123L158 119L19 107L7 109L0 121L2 128L17 140L84 139L161 147L241 150L248 148L249 143L263 145L265 149L304 149L307 146L365 149L368 146L485 145L487 142L548 142L552 139L604 140L604 148L593 155L584 155L536 174L520 184L508 187L501 194L482 198L469 208L454 209L439 216L430 234L447 251L532 210L630 171L669 159L674 152L675 136ZM508 112L526 111L527 120L509 121ZM485 112L485 120L482 122L463 122L464 113Z"/></symbol>
   <symbol id="i-bracket" viewBox="0 0 92.19 118.72"><path d="M91.246 27.437L37.605 36.730C37.407 36.764 37.202 36.745 37.012 36.670C33.608 35.310 30.447 33.378 27.625 30.978L27.625 118.724L0 118.724L0 14.315L28.785 9.844L92.186 0L91.246 27.437Z"/></symbol>
@@ -45,23 +44,24 @@
     <p class="a w300 up nw" style="left:204px;top:693px;font-size:20px;line-height:37px;letter-spacing:-.02em">Experimental film-Video art-Sound</p>
     <a class="btn k" href="#call" style="left:204px;top:752px;width:270px">Call for entries<svg><use href="#i-arrow"/></svg></a>
   </div>
-  <a class="cue-link" href="#about" aria-label="Scroll to About"><svg class="scrollcue" style="color:#0ff" aria-hidden="true"><use href="#i-arrow-s"/></svg></a>
+  <a class="cue-link" href="#about" aria-label="Scroll to About"><svg class="scrollcue" style="color:#0ff" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+</section>
+
+<!-- ============================ 2 · ABOUT (fluid, whole frame always visible) ============================ -->
+<section id="about" class="about" aria-labelledby="about-title">
+  <div class="about-stage">
+    <img class="pimg" src="assets/about-typography.png" alt="" style="left:-1299px;top:-159px;width:4033px;height:1583px">
+    <h2 id="about-title" class="a h42" style="left:209px;top:120px;width:188px">ABOUT Festival</h2>
+    <p class="a edition" style="left:418px;top:120px;width:187px;">-Manifesto<br>-Origins<br>-Selection<br>-Committee<br>-Jury</p>
+    <img class="pimg" src="assets/about-box.svg" alt="" style="left:468px;top:293px;width:511px;height:751px">
+    <img class="pimg" src="assets/about-pattern.svg" alt="" style="left:416px;top:325px;width:608px;height:688px">
+    <h3 class="a w500 nw" style="left:492px;top:447px;font-size:55px;line-height:43px;letter-spacing:-.01em;color:#000;">Manifesto-</h3>
+    <p class="a about-p" style="left:496px;top:504px;width:456px;"><span>We believe in the freedom of seeing,</span><span>questioning, and experiencing beyond</span><span>the familiar. In wandering without a</span><span>destination, exploring without</span><span>boundaries, and discovering what lies</span><span>beyond the visible. We embrace the</span><span>unknown, the unfinished, and the</span><span>unexpected. Because every image,</span><span>sound, and movement holds the</span><span>possibility of a different perspective.</span><span>Parseh is an invitation to explore, to</span><span>experience, and to see otherwise.</span></p>
+    <a class="btn k2" href="#about" style="left:496px;top:884px;width:213px;">Read more<svg><use href="#i-arrow"/></svg></a>
+  </div>
 </section>
 
 <div id="viewport"><div id="page">
-
-<!-- ============================ 2 · ABOUT (960–2166) ============================ -->
-<section class="sec" id="about" style="height:1206px">
-  <div class="slot a" data-label="about-bg.jpg · 4033×1583" style="left:-1299px;top:-159px;width:4033px;height:1583px"><img src="assets/about-bg.jpg" alt=""></div>
-  <h2 class="a h42" style="left:209px;top:120px;width:188px">ABOUT Festival</h2>
-  <div class="a poly" style="left:468px;top:293px;width:511px;height:751px;clip-path:polygon(0 92.19px,511px 0,511px 658.81px,0 751px);"></div>
-  <p class="a about-p" style="left:496px;top:504px;width:456px;">We believe in the freedom of seeing, questioning, and experiencing beyond the familiar. In wandering without a destination, exploring without boundaries, and discovering what lies beyond the visible. We embrace the unknown, the unfinished, and the unexpected. Because every image, sound, and movement holds the possibility of a different perspective. Parseh is an invitation to explore, to experience, and to see otherwise.</p>
-  <h3 class="a w600 nw" style="left:492px;top:447px;font-size:55px;line-height:43px;letter-spacing:-.01em;color:#000;">Manifesto-</h3>
-  <div class="a bracket" style="left:416px;top:325px;width:92px;height:119px;fill:var(--cyan);"><svg><use href="#i-bracket"/></svg></div>
-  <div class="a bracket" style="left:931px;top:894px;width:92px;height:119px;fill:var(--cyan);transform-origin:center;"><svg style="transform:rotate(180deg)"><use href="#i-bracket"/></svg></div>
-  <p class="a edition" style="left:418px;top:120px;width:187px;">-Manifesto<br>-Origins<br>-Selection<br>-Committee<br>-Jury</p>
-  <a class="btn k2" href="#about" style="left:496px;top:884px;width:213px;">Read more<svg><use href="#i-arrow"/></svg></a>
-</section>
 
 <!-- ============================ 3 · BANNER (2166–2746) ============================ -->
 <section class="sec" id="banner1" style="height:580px">
@@ -121,17 +121,17 @@
   <h2 class="a h42 nw" style="left:830px;top:197px;line-height:72px">Programmes</h2>
   <div class="vslot a" data-label="programme-icon.svg · 101×76" style="left:1129px;top:178px;width:101px;height:76px;"><img src="assets/programme-icon.svg" alt=""><div class="fbwrap" style="background:#fff;clip-path:polygon(0 18%,58% 0,100% 6%,100% 30%,62% 24%,60% 100%,40% 100%,40% 40%,0 52%)"></div></div>
   <div class="a" style="left:832px;top:358px;width:443px;height:320px">
-    <a class="row" href="#programme" style="top:0"><span>Film Screenings</span><svg><use href="#i-arrow-s"/></svg></a>
-    <a class="row" href="#programme" style="top:64px;"><span>Special Programmes</span><svg><use href="#i-arrow-s"/></svg></a>
-    <a class="row" href="#programme" style="top:128px;"><span>Curated Programmes</span><svg><use href="#i-arrow-s"/></svg></a>
-    <a class="row" href="#programme" style="top:192px;"><span>Retrospectives</span><svg><use href="#i-arrow-s"/></svg></a>
-    <a class="row" href="#programme" style="top:256px;"><span>Talks &amp; Discussions</span><svg><use href="#i-arrow-s"/></svg></a>
+    <a class="row" href="#programme" style="top:0"><span>Film Screenings</span><svg><use href="#i-arrow"/></svg></a>
+    <a class="row" href="#programme" style="top:64px;"><span>Special Programmes</span><svg><use href="#i-arrow"/></svg></a>
+    <a class="row" href="#programme" style="top:128px;"><span>Curated Programmes</span><svg><use href="#i-arrow"/></svg></a>
+    <a class="row" href="#programme" style="top:192px;"><span>Retrospectives</span><svg><use href="#i-arrow"/></svg></a>
+    <a class="row" href="#programme" style="top:256px;"><span>Talks &amp; Discussions</span><svg><use href="#i-arrow"/></svg></a>
   </div>
   <div class="a" style="left:832px;top:678px;width:443px;height:256px">
-    <a class="row" href="#programme" style="top:0"><span>Workshops</span><svg><use href="#i-arrow-s"/></svg></a>
-    <a class="row" href="#programme" style="top:64px;"><span>Masterclasses</span><svg><use href="#i-arrow-s"/></svg></a>
-    <a class="row" href="#programme" style="top:128px;"><span>Exhibitions</span><svg><use href="#i-arrow-s"/></svg></a>
-    <a class="row" href="#programme" style="top:192px;"><span>Performances</span><svg><use href="#i-arrow-s"/></svg></a>
+    <a class="row" href="#programme" style="top:0"><span>Workshops</span><svg><use href="#i-arrow"/></svg></a>
+    <a class="row" href="#programme" style="top:64px;"><span>Masterclasses</span><svg><use href="#i-arrow"/></svg></a>
+    <a class="row" href="#programme" style="top:128px;"><span>Exhibitions</span><svg><use href="#i-arrow"/></svg></a>
+    <a class="row" href="#programme" style="top:192px;"><span>Performances</span><svg><use href="#i-arrow"/></svg></a>
   </div>
 </section>
 
@@ -158,8 +158,8 @@
   <h2 class="a h42" style="left:207px;top:93px;color:#000">News</h2>
   <p class="a edition" style="left:415px;top:93px;width:240px;color:#000;">-Submission Guidelines<br>-Categories &amp; Sections<br>-Eligibility Criteria<br>-Rules &amp; Regulations<br>-Submission Deadline<br>-Submit Your Work</p>
   <a class="btn k" href="#news" style="left:612px;top:659px;width:217px;">More news<svg><use href="#i-arrow"/></svg></a>
-  <a class="nbtn" href="#news" id="nprev" aria-label="Previous" style="left:1314px;top:686px"><svg style="color:var(--cyan);transform:rotate(180deg)"><use href="#i-arrow-s"/></svg></a>
-  <a class="nbtn" href="#news" id="nnext" aria-label="Next" style="left:1363px;top:686px"><svg style="color:var(--cyan)"><use href="#i-arrow-s"/></svg></a>
+  <a class="nbtn" href="#news" id="nprev" aria-label="Previous" style="left:1314px;top:686px"><svg style="color:var(--cyan);transform:rotate(180deg)"><use href="#i-arrow"/></svg></a>
+  <a class="nbtn" href="#news" id="nnext" aria-label="Next" style="left:1363px;top:686px"><svg style="color:var(--cyan)"><use href="#i-arrow"/></svg></a>
 </section>
 
 <!-- ============================ 9 · CONTACT (7207–7657) ============================ -->

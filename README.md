@@ -53,3 +53,13 @@ All animations, scroll effects, hover effects and transitions were removed. Layo
 ## Responsive baseline
 - Hero: fills the screen height (main.js fitHero). Text and header scale by min(width/1440, height/960); the photo covers the screen and keeps the top (FOCUS_Y).
 - Other sections: scaled by width up to 1920 px, centred, with section-colour margins beyond that.
+
+## About section (fluid, same standard as the hero)
+- Lives outside the scaled `#page`, right after the hero. `fitAbout()` in main.js sets `--s = min(width/1440, screen height/1206)` (screen height is never taken below 700 px).
+- A 1440 × 1206 stage is scaled by `--s` and centred; the section is exactly as tall as the scaled stage, so the whole frame is always visible and the black background runs edge to edge.
+- The paragraph is set as 12 fixed justified lines, so line breaks always match the design.
+- Assets: `assets/about-typography.png` (Persian lettering, shown 4033 × 1583 at left -1299, top -159), `assets/about-box.svg` (card, 511 × 751 at 468, 293), `assets/about-pattern.svg` (both cyan brackets, 608 × 688 at 416, 325).
+- `assets/about-bg.jpg` (old preview image) is no longer used and can be deleted.
+
+## Arrow
+One symbol (`#i-arrow` in the sprite, the exact path of `Flash-Object-03.svg`, 27 × 23, square caps, `currentColor`) is used for every arrow: all buttons, the hero scroll cue, the Programme rows and the News arrows.
