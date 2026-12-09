@@ -17,7 +17,7 @@ body{background:#000;color:#fff;font-family:"Mont","Montserrat",system-ui,sans-s
 a{color:inherit;text-decoration:none}
 #viewport{position:relative;width:100%;overflow:hidden}
 #page{position:absolute;left:0;top:0;width:1440px;transform-origin:0 0}
-.sec{position:relative;width:1440px;overflow:hidden;background:#000}
+.sec{position:relative;width:1440px;overflow:hidden;background:var(--bg,#000);box-shadow:0 0 0 100vmax var(--bg,#000);clip-path:inset(0 -100vmax)}
 .a{position:absolute}
 .nw{white-space:nowrap}
 .w300{font-weight:300}.w400{font-weight:400}.w600{font-weight:600}.w700{font-weight:700}
@@ -51,11 +51,19 @@ a{color:inherit;text-decoration:none}
 .btn.w{background:#fff;color:var(--cyan)}
 
 
-/* ---------- hero ---------- */
-.hero-img{display:block;max-width:none;pointer-events:none}
-.fill{display:block;width:100%;height:100%}
-.hero-nav{display:flex;justify-content:space-between}
-.hero-nav .nav{position:relative}
+/* ---------- hero: fluid, always one full screen ----------
+   --s = min(width/1440, height/960) is set in main.js. The design is a 1440x960 stage scaled by --s and
+   anchored bottom-left; the header bar spans the width; the photo covers the whole hero. */
+.hero{--s:1;position:relative;width:100%;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:#000}
+.hero-img{position:absolute;display:block;max-width:none;pointer-events:none}
+.hbar{z-index:2;position:absolute;left:3.82%;right:3%;top:calc(48px * var(--s));height:calc(73px * var(--s));background:var(--header-bar)}
+.hbar-in{position:relative;width:calc(100% / var(--s));height:73px;transform:scale(var(--s));transform-origin:0 0}
+.hlogo{position:absolute;left:16px;top:14px;width:124px;height:47px}
+.hlogo img{display:block;width:100%;height:100%}
+.hnav{position:absolute;left:50%;top:29px;width:740px;margin-left:-349px;display:flex;justify-content:space-between}
+.hburger{position:absolute;right:9px;top:25px;width:28px;height:24px}
+.stage{pointer-events:none;position:absolute;left:calc(3.82% - 55px * var(--s));bottom:0;width:1440px;height:960px;transform:scale(var(--s));transform-origin:0 100%}
+.cue-link{z-index:2;position:absolute;right:calc(3% + 10px * var(--s));bottom:calc(38px * var(--s));width:44px;height:44px;transform:scale(var(--s));transform-origin:100% 100%}
 .cue-link svg{position:absolute;left:10px;top:12px;width:23px;height:19px}
 a:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
 .scrollcue{transform:rotate(90deg)}
@@ -109,3 +117,4 @@ a:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
 
 .fbwrap{position:absolute;inset:0;pointer-events:none}
 .vslot.ok .fbwrap{display:none}
+.stage .btn{pointer-events:auto}

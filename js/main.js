@@ -6,10 +6,30 @@
   var k = 1;
 
   /* ---- scale the 1440 px design frame to the viewport width ---- */
+  var CAP_W = 1920; /* content sections stop growing here; wider screens get margins in the section colour */
   function fit() {
-    k = document.documentElement.clientWidth / DESIGN_W;
+    var w = document.documentElement.clientWidth;
+    k = Math.min(w, CAP_W) / DESIGN_W;
     page.style.transform = 'scale(' + k + ')';
+    page.style.left = ((w - DESIGN_W * k) / 2) + 'px';
     vp.style.height = (page.offsetHeight * k) + 'px';
+    fitHero();
+  }
+
+  /* ---- hero: scale the 1440x960 design to the screen, photo covers the whole hero ---- */
+  var hero = document.getElementById('hero');
+  var heroPhoto = document.getElementById('hero-photo');
+  var FOCUS_Y = 0.2; /* 0 = keep the top of the design, 1 = keep the bottom, when the screen is wider than 3:2 */
+  function fitHero() {
+    var W = hero.clientWidth, H = hero.clientHeight;
+    var s = Math.min(W / 1440, H / 960);         /* text, logo, header */
+    var c = Math.max(W / 1440, H / 960);         /* photo: covers the design window */
+    hero.style.setProperty('--s', s.toFixed(4));
+    var extra = Math.max(0, 960 * c - H);
+    heroPhoto.style.width = (1932 * c) + 'px';
+    heroPhoto.style.height = (1079 * c) + 'px';
+    heroPhoto.style.left = ((W - 1440 * c) / 2 - 243 * c) + 'px';
+    heroPhoto.style.top = (-extra * FOCUS_Y - 118 * c) + 'px';
   }
 
   document.querySelectorAll('.vslot.fb').forEach(function (el) { el.style.setProperty('--fs', el.getAttribute('data-fs')); });
@@ -62,7 +82,7 @@
       var t = id && document.getElementById(id);
       if (!t || a.id === 'nprev' || a.id === 'nnext') { if (a.getAttribute('href') === '#') e.preventDefault(); return; }
       e.preventDefault();
-      window.scrollTo({ top: t.offsetTop * k, behavior: 'auto' });
+      window.scrollTo({ top: t.getBoundingClientRect().top + window.pageYOffset, behavior: 'auto' });
     });
   });
 

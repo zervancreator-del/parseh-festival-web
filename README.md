@@ -49,3 +49,7 @@ the Programme photo-mask edge points, and the black header bar colour (`--header
 
 ## Static build
 All animations, scroll effects, hover effects and transitions were removed. Layout, scaling and the news arrows (instant stepping) remain.
+
+## Responsive baseline
+- Hero: fills the screen height (main.js fitHero). Text and header scale by min(width/1440, height/960); the photo covers the screen and keeps the top (FOCUS_Y).
+- Other sections: scaled by width up to 1920 px, centred, with section-colour margins beyond that.

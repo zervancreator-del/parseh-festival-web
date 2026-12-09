@@ -26,24 +26,29 @@
   </symbol>
 </svg>
 
-<div id="viewport"><div id="page">
 
-<!-- ============================ 1 · HERO (0–960) ============================ -->
-<section class="sec" id="hero" style="height:960px">
-  <img class="a hero-img" src="assets/Hero_photo.jpg" alt="A woman by the sea holding a long cyan scarf" style="left:-243px;top:-118px;width:1932px;height:1079px">
-  <img class="a hero-img" src="assets/Persian_Typography.png" alt="" style="left:-172px;top:336px;width:1486px;height:584px">
-  <div class="a bar" style="left:55px;top:48px;width:1342px;height:73px"></div>
-  <a class="a" href="#hero" style="left:71px;top:62px;width:124px;height:47px;"><img class="fill" src="assets/pf_logo.svg" alt="Parseh Festival"></a>
-  <nav class="a hero-nav" style="left:377px;top:77px;width:740px;"><a class="nav" href="#programme">Programme</a><a class="nav" href="#call">Call for Entries</a><a class="nav" href="#news">News</a><a class="nav" href="#about">About</a><a class="nav" href="#contact">Contact</a></nav>
-  <a class="a burger" href="#contact" aria-label="Menu" style="left:1360px;top:73px;width:28px;height:24px;"><i style="top:0"></i><i style="top:9px"></i><i style="top:18px"></i></a>
-  <div id="hero-copy">
-    <img class="a" src="assets/pf_wordmark.svg" alt="Pārseh" style="left:210px;top:509px;width:253px;height:62px;">
-    <h1 class="a w400 nw" style="left:204px;top:581px;font-size:65px;line-height:55px;letter-spacing:-.07em;">International Festival of<br>Experimental Film and Arts</h1>
-    <p class="a w300 up nw" style="left:204px;top:693px;font-size:20px;line-height:37px;letter-spacing:-.02em;">Experimental film-Video art-Sound</p>
-    <a class="btn k" href="#call" style="left:204px;top:752px;width:270px;">Call for entries<svg><use href="#i-arrow"/></svg></a>
+
+
+
+<!-- ============================ 1 · HERO (fluid, fills the screen) ============================ -->
+<section id="hero" class="hero">
+  <img id="hero-photo" class="hero-img" src="assets/Hero_photo.jpg" alt="A woman by the sea holding a long cyan scarf" style="left:-243px;top:-118px;width:1932px;height:1079px">
+  <div class="hbar"><div class="hbar-in">
+    <a class="hlogo" href="#hero"><img src="assets/pf_logo.svg" alt="Parseh Festival"></a>
+    <nav class="hnav"><a class="nav" href="#programme">Programme</a><a class="nav" href="#call">Call for Entries</a><a class="nav" href="#news">News</a><a class="nav" href="#about">About</a><a class="nav" href="#contact">Contact</a></nav>
+    <a class="burger hburger" href="#contact" aria-label="Menu"><i style="top:0"></i><i style="top:9px"></i><i style="top:18px"></i></a>
+  </div></div>
+  <div class="stage">
+    <img class="hero-img" src="assets/Persian_Typography.png" alt="" style="left:-172px;top:336px;width:1486px;height:584px">
+    <img class="a" src="assets/pf_wordmark.svg" alt="Pārseh" style="left:210px;top:509px;width:253px;height:62px">
+    <h1 class="a w400 nw" style="left:204px;top:581px;font-size:65px;line-height:55px;letter-spacing:-.07em">International Festival of<br>Experimental Film and Arts</h1>
+    <p class="a w300 up nw" style="left:204px;top:693px;font-size:20px;line-height:37px;letter-spacing:-.02em">Experimental film-Video art-Sound</p>
+    <a class="btn k" href="#call" style="left:204px;top:752px;width:270px">Call for entries<svg><use href="#i-arrow"/></svg></a>
   </div>
-  <a class="a cue-link" href="#about" aria-label="Scroll to About" style="left:1343px;top:878px;width:44px;height:44px"><svg class="scrollcue" style="color:#0ff" aria-hidden="true"><use href="#i-arrow-s"/></svg></a>
+  <a class="cue-link" href="#about" aria-label="Scroll to About"><svg class="scrollcue" style="color:#0ff" aria-hidden="true"><use href="#i-arrow-s"/></svg></a>
 </section>
+
+<div id="viewport"><div id="page">
 
 <!-- ============================ 2 · ABOUT (960–2166) ============================ -->
 <section class="sec" id="about" style="height:1206px">
@@ -91,7 +96,7 @@
 </section>
 
 <!-- ============================ 5 · CALL FOR ENTRIES (3624–4680) ============================ -->
-<section class="sec" id="call" style="height:1056px;background:var(--cyan)">
+<section class="sec" id="call" style="height:1056px;--bg:var(--cyan)">
   <div class="cfe-card" style="left:100px;top:249px;"><div class="slot a" data-label="cfe-1.jpg · 498×621" style="left:-73px;top:0;width:498px;height:621px"><img src="assets/cfe-1.jpg" alt=""></div>
     <div class="vslot a ci" data-label="cfe-icon-1.svg · 60×41" style="left:152px;top:466px;width:60px;height:41px"><img src="assets/cfe-icon-1.svg" alt=""><svg class="fbwrap" viewBox="0 0 60 41" fill="none" stroke="#0ff" stroke-width="4"><path d="M8 3H58L52 27H2Z"/><path d="M8 14H58L52 38H2Z" opacity="0"/><path d="M2 15L8 38H52"/></svg></div></div>
   <div class="cfe-card" style="left:530px;top:249px;"><div class="slot a" data-label="cfe-2.jpg · 539×717" style="left:-79px;top:-96px;width:539px;height:717px"><img src="assets/cfe-2.jpg" alt=""></div>
@@ -148,7 +153,7 @@
 </section>
 
 <!-- ============================ 8 · NEWS (6399–7207) ============================ -->
-<section class="sec" id="news" style="height:808px;background:#fff">
+<section class="sec" id="news" style="height:808px;--bg:#fff">
   <div class="track" id="track"></div>
   <h2 class="a h42" style="left:207px;top:93px;color:#000">News</h2>
   <p class="a edition" style="left:415px;top:93px;width:240px;color:#000;">-Submission Guidelines<br>-Categories &amp; Sections<br>-Eligibility Criteria<br>-Rules &amp; Regulations<br>-Submission Deadline<br>-Submit Your Work</p>
