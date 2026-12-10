@@ -1,20 +1,13 @@
 (function () {
   'use strict';
-  var DESIGN_W = 1440;
-  var vp = document.getElementById('viewport');
-  var page = document.getElementById('page');
-  var k = 1;
+  var root = document.documentElement;
 
-  /* ---- scale the 1440 px design frame to the viewport width ---- */
-  var CAP_W = 1920; /* content sections stop growing here; wider screens get margins in the section colour */
+  /* ---- one scale for every fluid section: the 1440 px content column fits the width and the screen height ---- */
+  var MIN_H = 700; /* on very short windows a section may be taller than the screen rather than get unreadably small */
   function fit() {
-    var w = document.documentElement.clientWidth;
-    k = Math.min(w, CAP_W) / DESIGN_W;
-    page.style.transform = 'scale(' + k + ')';
-    page.style.left = ((w - DESIGN_W * k) / 2) + 'px';
-    vp.style.height = (page.offsetHeight * k) + 'px';
+    var W = root.clientWidth, H = Math.max(window.innerHeight, MIN_H);
+    root.style.setProperty('--c', Math.min(W / 1440, H / 1206).toFixed(4));
     fitHero();
-    fitAbout();
   }
 
   /* ---- hero: scale the 1440x960 design to the screen, photo covers the whole hero ---- */
@@ -32,16 +25,6 @@
     heroPhoto.style.left = ((W - 1440 * c) / 2 - 243 * c) + 'px';
     heroPhoto.style.top = (-extra * FOCUS_Y - 118 * c) + 'px';
   }
-
-  /* ---- about: scale the 1440x1206 frame so it is always fully visible (width or screen height decides) ---- */
-  var about = document.getElementById('about');
-  var ABOUT_MIN_H = 700; /* on very short windows the section may be taller than the screen rather than get unreadably small */
-  function fitAbout() {
-    var W = document.documentElement.clientWidth, H = Math.max(window.innerHeight, ABOUT_MIN_H);
-    about.style.setProperty('--s', Math.min(W / 1440, H / 1206).toFixed(4));
-  }
-
-  document.querySelectorAll('.vslot.fb').forEach(function (el) { el.style.setProperty('--fs', el.getAttribute('data-fs')); });
 
   /* ---- asset slots: show the placeholder until the real file loads ---- */
   document.querySelectorAll('.slot img, .vslot img').forEach(function (img) {

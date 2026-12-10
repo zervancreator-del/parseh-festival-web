@@ -15,9 +15,6 @@
 html{background:#000;scroll-behavior:auto}
 body{background:#000;color:#fff;font-family:"Mont","Montserrat",system-ui,sans-serif;font-weight:400;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
-#viewport{position:relative;width:100%;overflow:hidden}
-#page{position:absolute;left:0;top:0;width:1440px;transform-origin:0 0}
-.sec{position:relative;width:1440px;overflow:hidden;background:var(--bg,#000);box-shadow:0 0 0 100vmax var(--bg,#000);clip-path:inset(0 -100vmax)}
 .a{position:absolute}
 .nw{white-space:nowrap}
 .w300{font-weight:300}.w400{font-weight:400}.w500{font-weight:500}.w600{font-weight:600}.w700{font-weight:700}
@@ -68,11 +65,14 @@ a{color:inherit;text-decoration:none}
 a:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
 .scrollcue{transform:rotate(90deg)}
 
-/* ---------- about: fluid, the whole 1440x1206 frame is always visible ----------
-   --s = min(width/1440, screen height/1206) is set in main.js. The frame is a 1440x1206 stage scaled by --s and
-   centred; the section is exactly as tall as the scaled stage, and the black background runs edge to edge. */
-.about{--s:1;position:relative;width:100%;height:calc(1206px * var(--s));overflow:hidden;background:#000}
-.about-stage{position:absolute;left:50%;top:0;width:1440px;height:1206px;margin-left:-720px;transform:scale(var(--s));transform-origin:50% 0}
+/* ---------- fluid sections (About, banners, Team ... Contact) ----------
+   --c = min(width/1440, screen height/1206) is set in main.js and is the same for every section, so the 1440 px
+   content column has the same width and the same side margins everywhere. Each section is as tall as its scaled stage
+   (--h = design height in px); backgrounds (--bg) and banner photos run edge to edge. */
+.fl{position:relative;width:100%;height:calc(var(--h) * 1px * var(--c,1));overflow:hidden;background:var(--bg,#000)}
+.fl-stage{position:absolute;left:50%;top:0;width:1440px;height:calc(var(--h) * 1px);margin-left:-720px;transform:scale(var(--c,1));transform-origin:50% 0}
+.bnbg{position:absolute;inset:0}
+.flogo img{display:block;width:100%;height:100%}
 .pimg{position:absolute;display:block;max-width:none;pointer-events:none}
 .edition{font-size:11px;line-height:16px;letter-spacing:.08em;text-transform:uppercase;color:#fff}
 .h42{font-size:42px;line-height:40px;letter-spacing:-.01em;font-weight:700;text-transform:uppercase}
@@ -117,9 +117,6 @@ a:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
 .val a{} 
 
 
-/* wordmark fallback until the real logo SVGs are added */
-.vslot.fb:not(.ok)::before{content:attr(data-fb);position:absolute;left:0;top:50%;transform:translateY(-50%);font-weight:400;letter-spacing:.12em;color:#fff;line-height:1;font-size:calc(var(--fs,40) * 1px);white-space:pre}
-.vslot.fb[data-ml]:not(.ok)::before{letter-spacing:0;line-height:1.08;white-space:pre}
 
 .fbwrap{position:absolute;inset:0;pointer-events:none}
 .vslot.ok .fbwrap{display:none}

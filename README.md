@@ -52,7 +52,7 @@ All animations, scroll effects, hover effects and transitions were removed. Layo
 
 ## Responsive baseline
 - Hero: fills the screen height (main.js fitHero). Text and header scale by min(width/1440, height/960); the photo covers the screen and keeps the top (FOCUS_Y).
-- Other sections: scaled by width up to 1920 px, centred, with section-colour margins beyond that.
+- Other sections: see "Layout system" below (they no longer use the old width-only scaling).
 
 ## About section (fluid, same standard as the hero)
 - Lives outside the scaled `#page`, right after the hero. `fitAbout()` in main.js sets `--s = min(width/1440, screen height/1206)` (screen height is never taken below 700 px).
@@ -63,3 +63,14 @@ All animations, scroll effects, hover effects and transitions were removed. Layo
 
 ## Arrow
 One symbol (`#i-arrow` in the sprite, the exact path of `Flash-Object-03.svg`, 27 × 23, square caps, `currentColor`) is used for every arrow: all buttons, the hero scroll cue, the Programme rows and the News arrows.
+
+## Layout system (all sections after the hero)
+- One scale for every section: `--c = min(width/1440, screen height/1206)` (screen height never below 700 px), set on `<html>` by `fit()` in main.js.
+- Each section (`.fl`) is exactly as tall as its design height times `--c` (`--h` = design height in px) and holds a 1440 px stage (`.fl-stage`) centred in the window, so every section has the same content width and the same side margins (headings line up: About, Team, News, Contact).
+- Backgrounds run edge to edge: black, cyan (Call for Entries), white (News).
+- Banner 1 and Banner 2 (`.bn`): the photo (`.bnbg`) is full width and covers the band; the lettering sits in the centred stage.
+- The News row keeps bleeding past both screen edges.
+
+## Favicon and footer logo
+- `favicon.svg` (supplied), plus `favicon.ico` (16/32/48) and `apple-touch-icon.png` (180), all in the repository root, linked in `<head>`.
+- Footer logo: `assets/logo-footer.svg` (supplied logo.svg, 300 x 195, white) in Contact at left 1004, top 76; it links back to the top.
