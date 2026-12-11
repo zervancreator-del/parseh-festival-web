@@ -72,6 +72,8 @@ a:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
 .fl{position:relative;width:100%;height:calc(var(--h) * 1px * var(--c,1));overflow:hidden;background:var(--bg,#000)}
 .fl-stage{position:absolute;left:50%;top:0;width:1440px;height:calc(var(--h) * 1px);margin-left:-720px;transform:scale(var(--c,1));transform-origin:50% 0}
 .bnbg{position:absolute;inset:0}
+/* banner 1 photo: sits in the stage at its design position. main.js sets --f (1 to 1.15) to enlarge it around the figure (783px 544px) on wide windows; the 8% side edges fade into the band colour on ultra-wide screens */
+.bn-photo{transform:scale(var(--f,1));transform-origin:783px 544px;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 8%,#000 92%,transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 8%,#000 92%,transparent 100%)}
 .flogo img{display:block;width:100%;height:100%}
 .pimg{position:absolute;display:block;max-width:none;pointer-events:none}
 .edition{font-size:11px;line-height:16px;letter-spacing:.08em;text-transform:uppercase;color:#fff}

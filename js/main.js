@@ -8,6 +8,18 @@
     var W = root.clientWidth, H = Math.max(window.innerHeight, MIN_H);
     root.style.setProperty('--c', Math.min(W / 1440, H / 1206).toFixed(4));
     fitHero();
+    fitBanner1(W, Math.min(W / 1440, H / 1206));
+  }
+
+  /* ---- banner 1: the photo keeps its design position in the stage; on wide windows it is enlarged (max 1.15) so the faded
+         side edges reach past the screen edges; on ultra-wide screens the rest is filled with the band colour ---- */
+  var banner1 = document.getElementById('banner1');
+  function fitBanner1(W, S) {
+    var left = (W - 1440 * S) / 2;                         /* stage left edge in px */
+    var AX = 319, L0 = -464 + 171, R0 = 1680 - 171;        /* anchor (the figure) and photo edges without the 8% fade, design px */
+    var fl = (AX + left / S) / (AX - L0);
+    var fr = ((W - left) / S - AX) / (R0 - AX);
+    banner1.style.setProperty('--f', Math.min(1.15, Math.max(1, fl, fr)).toFixed(4));
   }
 
   /* ---- hero: scale the 1440x960 design to the screen, photo covers the whole hero ---- */

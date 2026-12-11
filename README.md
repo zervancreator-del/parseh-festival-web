@@ -74,3 +74,8 @@ One symbol (`#i-arrow` in the sprite, the exact path of `Flash-Object-03.svg`, 2
 ## Favicon and footer logo
 - `favicon.svg` (supplied), plus `favicon.ico` (16/32/48) and `apple-touch-icon.png` (180), all in the repository root, linked in `<head>`.
 - Footer logo: `assets/logo-footer.svg` (supplied logo.svg, 300 x 195, white) in Contact at left 1004, top 76; it links back to the top.
+
+## Banner 1 (built from the original frame, 1440 x 575 stage)
+- Assets: `assets/banner1-bg.jpg` (photo, 2576 x 813, shown 2144 x 677 at left -464, top -100), `assets/banner1-persian.png` (Persian line, shown 1635 x 642 at left -114, top -4.5), `assets/banner1-lettering.svg` (PARSEH lettering, white mark, date, city and tagline in one SVG, 829 x 355 at left 313, top 74).
+- `banner1-mark.svg` is no longer needed: the mark is inside `banner1-lettering.svg`.
+- Responsive: same shared scale as the other sections. The band is full width; the photo keeps its design position next to the lettering. On wide windows `fitBanner1()` enlarges the photo (max 1.15) around the figure so it reaches the screen edges; on ultra-wide screens the faded photo edges blend into the band colour (`--bg:#18181d`).
