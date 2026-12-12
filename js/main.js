@@ -1,6 +1,9 @@
 (function () {
   'use strict';
   var root = document.documentElement;
+  window.__motion = true;                                   /* tells the page in <head> that scripting works (it keeps content hidden for reveals only when this is true) */
+  var REDUCE = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function clamp(v, a, b) { return Math.min(b, Math.max(a, v)); }
 
   /* ---- one scale for every fluid section: the 1440 px content column fits the width and the screen height ---- */
   var MIN_H = 700; /* on very short windows a section may be taller than the screen rather than get unreadably small */
@@ -17,10 +20,11 @@
          all in design px ---- */
   var banner1 = document.getElementById('banner1');
   var banner2 = document.getElementById('banner2');
+  var DRIFT = 40;                                          /* the banner photos drift sideways by up to 36 design px; keep that margin covered */
   function fitBanner(el, W, S, AX, L0, R0) {
     var left = (W - 1440 * S) / 2;                         /* stage left edge in px */
-    var fl = (AX + left / S) / (AX - L0);
-    var fr = ((W - left) / S - AX) / (R0 - AX);
+    var fl = (AX + left / S + DRIFT) / (AX - L0);
+    var fr = ((W - left) / S - AX + DRIFT) / (R0 - AX);
     el.style.setProperty('--f', Math.min(1.15, Math.max(1, fl, fr)).toFixed(4));
   }
   function fitBanners(W, S) {
@@ -31,6 +35,7 @@
   /* ---- hero: scale the 1440x960 design to the screen, photo covers the whole hero ---- */
   var hero = document.getElementById('hero');
   var heroPhoto = document.getElementById('hero-photo');
+  var heroSlack = 0;
   var FOCUS_Y = 0.2; /* 0 = keep the top of the design, 1 = keep the bottom, when the screen is wider than 3:2 */
   function fitHero() {
     var W = hero.clientWidth, H = hero.clientHeight;
@@ -38,6 +43,7 @@
     var c = Math.max(W / 1440, H / 960);         /* photo: covers the design window */
     hero.style.setProperty('--s', s.toFixed(4));
     var extra = Math.max(0, 960 * c - H);
+    heroSlack = extra * FOCUS_Y + 118 * c;       /* how far the photo can move down before its top edge shows */
     heroPhoto.style.width = (1932 * c) + 'px';
     heroPhoto.style.height = (1079 * c) + 'px';
     heroPhoto.style.left = ((W - 1440 * c) / 2 - 243 * c) + 'px';
@@ -66,9 +72,9 @@
   for (var s = 0; s < 3; s++) {
     NEWS.forEach(function (n, i) {
       var c = document.createElement('a');
-      c.className = 'ncard'; c.href = '#news';
+      c.className = 'ncard'; c.href = '#news'; c.style.setProperty('--k', i);
       c.style.left = (START - SET + s * SET + i * PITCH) + 'px';
-      c.innerHTML = '<div class="ph"><div class="slot" data-label="' + n.img + ' · ' + n.w + '×' + n.h + '" style="left:' + n.x + 'px;top:' + n.y + 'px;width:' + n.w + 'px;height:' + n.h + 'px"><img src="assets/' + n.img + '" alt=""></div></div>' +
+      c.innerHTML = '<div class="ph"><div class="slot" data-label="' + n.img + ' · ' + n.w + '×' + n.h + '" style="left:' + n.x + 'px;top:' + n.y + 'px;width:' + n.w + 'px;height:' + n.h + 'px"><img data-sc=".05" src="assets/' + n.img + '" alt=""></div></div>' +
         '<div class="dt">' + n.d + '</div><div class="hd">' + n.t + '</div>';
       track.appendChild(c); cards.push(c);
       var img = c.querySelector('img'), box = img.parentElement;
@@ -76,14 +82,24 @@
       img.addEventListener('error', function () { img.style.display = 'none'; });
     });
   }
-  /* news arrows: step one card at a time, looping (no motion) */
+  /* news arrows: slide one card at a time; the row is repeated three times, so after each slide it is moved back
+     to the middle copy without any visible jump */
   var newsBoost = 0;
   function wrap(v) { return ((v + SET / 2) % SET + SET) % SET - SET / 2; }
-  function render() { track.style.transform = 'translate3d(' + wrap(newsBoost).toFixed(1) + 'px,0,0)'; }
-  function step(dir) { newsBoost = wrap(newsBoost + dir * PITCH); render(); }
+  function render(animate) {
+    track.style.transition = animate && !REDUCE ? 'transform .7s var(--ease)' : 'none';
+    track.style.transform = 'translate3d(' + newsBoost.toFixed(1) + 'px,0,0)';
+  }
+  function settle() { newsBoost = wrap(newsBoost); render(false); }
+  function step(dir) {
+    if (Math.abs(newsBoost + dir * PITCH) > 3 * PITCH) return;   /* ignore a burst of clicks beyond three cards */
+    newsBoost += dir * PITCH; render(true);
+    if (REDUCE) settle();
+  }
+  track.addEventListener('transitionend', function (e) { if (e.target === track && e.propertyName === 'transform') settle(); });
   document.getElementById('nnext').addEventListener('click', function (e) { e.preventDefault(); step(-1); });
   document.getElementById('nprev').addEventListener('click', function (e) { e.preventDefault(); step(1); });
-  render();
+  render(false);
 
   /* ---- anchor links (account for the page scale) ---- */
   document.querySelectorAll('a[href^="#"]').forEach(function (a) {
@@ -92,9 +108,61 @@
       var t = id && document.getElementById(id);
       if (!t || a.id === 'nprev' || a.id === 'nnext') { if (a.getAttribute('href') === '#') e.preventDefault(); return; }
       e.preventDefault();
-      window.scrollTo({ top: t.getBoundingClientRect().top + window.pageYOffset, behavior: 'auto' });
+      window.scrollTo({ top: t.getBoundingClientRect().top + window.pageYOffset, behavior: REDUCE ? 'auto' : 'smooth' });
     });
   });
+
+  /* ---- motion ----
+     1) Reveals: [data-r] elements get the class "in" while they are on screen and lose it once they are well off screen
+        (two observers with different margins, so nothing flickers at the edge). They play again every time they come back,
+        from either direction.
+     2) Scroll-linked: data-px / data-py (drift in design px) and data-sc (settling zoom) are computed from where the section sits
+        in the window, on every scroll frame, so they simply run backwards when you scroll back.
+     3) Hero: the photo and the text move at different speeds and the text fades out as you leave the hero. */
+  var revealEls = [].slice.call(document.querySelectorAll('[data-r]'));
+  revealEls.forEach(function (el) { var d = el.getAttribute('data-d'); if (d) el.style.setProperty('--d', d); });
+  if ('IntersectionObserver' in window && !REDUCE) {
+    var seeIn = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) e.target.classList.add('in'); }); }, { rootMargin: '0px 0px -24px 0px' });
+    var seeOut = new IntersectionObserver(function (es) { es.forEach(function (e) { if (!e.isIntersecting) e.target.classList.remove('in'); }); }, { rootMargin: '30% 0px 30% 0px' });
+    revealEls.forEach(function (el) { seeIn.observe(el); seeOut.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  var driftItems = [];
+  document.querySelectorAll('[data-px],[data-py],[data-sc]').forEach(function (el) {
+    driftItems.push({ el: el, sec: el.closest('.fl, .hero'), px: parseFloat(el.getAttribute('data-px')) || 0, py: parseFloat(el.getAttribute('data-py')) || 0, sc: parseFloat(el.getAttribute('data-sc')) || 0 });
+  });
+  var cue = document.querySelector('.cue-link'), heroStage = hero.querySelector('.stage');
+  var ticking = false;
+  function paint() {
+    ticking = false;
+    var vh = window.innerHeight, y = window.pageYOffset, H = hero.clientHeight;
+    /* hero */
+    var t = clamp(y / H, 0, 1);
+    heroStage.style.translate = '0 ' + (-y * 0.1).toFixed(1) + 'px';
+    heroStage.style.opacity = (1 - clamp(t * 1.15, 0, 1)).toFixed(3);
+    heroPhoto.style.translate = '0 ' + Math.min(y * 0.16, heroSlack).toFixed(1) + 'px';
+    if (cue) cue.style.opacity = (1 - clamp(t * 5, 0, 1)).toFixed(3);
+    /* sections: drift and zoom */
+    var rects = [];                                          /* one measurement per section per frame */
+    driftItems.forEach(function (it) {
+      var i = rects.findIndex(function (r) { return r.sec === it.sec; });
+      if (i < 0) { rects.push({ sec: it.sec, box: it.sec.getBoundingClientRect() }); i = rects.length - 1; }
+      var r = rects[i].box;
+      if (r.bottom < -vh * 0.3 || r.top > vh * 1.3) return;  /* far away: keep the last value */
+      var p = clamp((vh - r.top) / (vh + r.height), 0, 1);   /* 0 = section just below the screen, 1 = just above it */
+      if (it.px || it.py) it.el.style.translate = (it.px * (2 * p - 1)).toFixed(1) + 'px ' + (it.py * (2 * p - 1)).toFixed(1) + 'px';
+      if (it.sc) it.el.style.scale = (1 + it.sc * (1 - clamp(p * 2, 0, 1))).toFixed(4);
+    });
+  }
+  function onScroll() { if (!ticking) { ticking = true; window.requestAnimationFrame(paint); } }
+  if (!REDUCE) {
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    window.addEventListener('load', onScroll);
+    onScroll();
+  }
 
   /* press D to outline the asset slots that are still missing */
   document.addEventListener('keydown', function (e) { if (e.key === 'd' || e.key === 'D') document.body.classList.toggle('debug'); });

@@ -92,3 +92,19 @@ One symbol (`#i-arrow` in the sprite, the exact path of `Flash-Object-03.svg`, 2
 - Photos are placed exactly as in the frame (found by image matching, error under 1 px). They already contain the fade to black, so the extra CSS gradient from the preview build was removed.
 - Cards 380 x 621 at left 100 / 530 / 960, top 249. Title and caption are centred on the 1440 stage (so the wider Montserrat fallback cannot shift them); the labels are centred on the design positions with fixed line breaks ("Experimental / Film", "Experimental / Sound", "Video Art").
 - The `i-bars` symbol is no longer used and was removed from the sprite.
+
+## Motion (phase 2: replaces the "Static build" note above)
+All motion is minimal, runs at normal speed (about 0.8 s, ease-out) and is driven by scroll. It plays again every time you scroll to a section, down or up, with no reload. It is switched off when the visitor's system asks for reduced motion, and content stays visible if scripting fails (see the small script in `<head>`).
+
+| Effect | How | Where |
+|---|---|---|
+| Reveal (fade + 28 px rise) | `data-r="up"`; "fade", "down", "tl", "br" (bracket corners), "line" (divider grows) are variants. `data-d` staggers by 80 ms steps. The class `in` is added when the element is on screen and removed once it is well off screen, so it replays from either direction. | All sections |
+| Drift | `data-px` / `data-py` (design px, runs from -n to +n while the section crosses the window; reverses on scroll back) | Hero lettering, About lettering, both banner photos (opposite to the Banner 1 lettering layer), banner lettering, Team overlay, News row |
+| Settling zoom | `data-sc` (photo starts slightly enlarged and settles to 100 % as the section reaches the middle of the window) | CFE, Team, Programme and News photos |
+| Hero | Photo moves slower than the page; text moves up and fades out as you leave the hero; the scroll cue fades first | `paint()` in main.js |
+| News arrows | Slide one card in 0.7 s, then the row is moved back to the middle copy without a jump | main.js |
+| Hover | Button/row arrows nudge 5 px, row text 4 px, photos zoom to 104 %, nav dims its neighbours | style.css |
+| Anchor links | Smooth scrolling | main.js |
+
+Only `opacity`, `translate` and `scale` are animated (the independent CSS properties, so they never fight with the layout transforms). The banner fitting now keeps a 40 px margin (`DRIFT`) so the drifting photos always reach the screen edges.
+To change speed or distance: `.js [data-r]` in style.css (duration, 28 px rise); amplitudes are the numbers in the `data-px` / `data-py` / `data-sc` attributes in index.html.
