@@ -79,3 +79,10 @@ One symbol (`#i-arrow` in the sprite, the exact path of `Flash-Object-03.svg`, 2
 - Assets: `assets/banner1-bg.jpg` (photo, 2576 x 813, shown 2144 x 677 at left -464, top -100), `assets/banner1-persian.png` (Persian line, shown 1635 x 642 at left -114, top -4.5), `assets/banner1-lettering.svg` (PARSEH lettering, white mark, date, city and tagline in one SVG, 829 x 355 at left 313, top 74).
 - `banner1-mark.svg` is no longer needed: the mark is inside `banner1-lettering.svg`.
 - Responsive: same shared scale as the other sections. The band is full width; the photo keeps its design position next to the lettering. On wide windows `fitBanner1()` enlarges the photo (max 1.15) around the figure so it reaches the screen edges; on ultra-wide screens the faded photo edges blend into the band colour (`--bg:#18181d`).
+
+## Banner 2 (built from the original frame, 1440 x 586 stage)
+- Assets: `assets/banner2-bg.jpg` (photo, 2576 x 644, shown 2669 x 667 at left -616, top 0) and `assets/banner2-lettering.svg` (all text, white mark and corner brackets outlined in one SVG, 1195 x 365 at left 123, top 111). There is no Persian typography file for this band: the cyan letters are part of the photo.
+- Design height is 586 (the reference frame is 1048 px at 1.789 scale), not the 580 listed earlier.
+- `.bn-shade` (inside the stage, between photo and lettering) darkens the photo about 10 % (about 22 % at the bottom) to match the design's tone. It is wider than any screen, so the lettering stays pure white.
+- Responsive: same shared scale and the same `fitBanner()` helper as Banner 1 (now one function for both banners). The photo is enlarged up to 1.15 around the horse (stage x 720) on wide windows; beyond that the faded photo edges blend into the band gradient (`#2d2d2d` at left to `#a4a4a4` at right, sampled from the photo edges).
+- The photo is a regenerated version of the one in the frame, so the horse and the cyan letters sit slightly differently from the reference. The photo is placed by the trees (same scale as the frame); its top edge is moved up 13 design px so the band is fully covered.

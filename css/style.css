@@ -71,9 +71,10 @@ a:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
    (--h = design height in px); backgrounds (--bg) and banner photos run edge to edge. */
 .fl{position:relative;width:100%;height:calc(var(--h) * 1px * var(--c,1));overflow:hidden;background:var(--bg,#000)}
 .fl-stage{position:absolute;left:50%;top:0;width:1440px;height:calc(var(--h) * 1px);margin-left:-720px;transform:scale(var(--c,1));transform-origin:50% 0}
-.bnbg{position:absolute;inset:0}
-/* banner 1 photo: sits in the stage at its design position. main.js sets --f (1 to 1.15) to enlarge it around the figure (783px 544px) on wide windows; the 8% side edges fade into the band colour on ultra-wide screens */
+/* banner photos (1 and 2): sit in the stage at its design position. main.js sets --f (1 to 1.15) on each banner to enlarge its photo around its own transform-origin (banner 1: the figure at 783px 544px; banner 2: the horse, set inline) on wide windows; the 8% side edges fade into the band colour on ultra-wide screens */
 .bn-photo{transform:scale(var(--f,1));transform-origin:783px 544px;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 8%,#000 92%,transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 8%,#000 92%,transparent 100%)}
+/* banner 2: the design darkens the photo a little (about 10%, up to about 22% at the bottom). The shade sits between the photo and the lettering, wider than any screen, so the lettering stays pure white */
+.bn-shade{position:absolute;left:-3000px;width:7440px;top:0;height:100%;pointer-events:none;background:linear-gradient(to bottom,rgba(0,0,0,.10) 0,rgba(0,0,0,.10) 50%,rgba(0,0,0,.22) 100%)}
 .flogo img{display:block;width:100%;height:100%}
 .pimg{position:absolute;display:block;max-width:none;pointer-events:none}
 .edition{font-size:11px;line-height:16px;letter-spacing:.08em;text-transform:uppercase;color:#fff}
