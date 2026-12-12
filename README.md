@@ -86,3 +86,9 @@ One symbol (`#i-arrow` in the sprite, the exact path of `Flash-Object-03.svg`, 2
 - `.bn-shade` (inside the stage, between photo and lettering) darkens the photo about 10 % (about 22 % at the bottom) to match the design's tone. It is wider than any screen, so the lettering stays pure white.
 - Responsive: same shared scale and the same `fitBanner()` helper as Banner 1 (now one function for both banners). The photo is enlarged up to 1.15 around the horse (stage x 720) on wide windows; beyond that the faded photo edges blend into the band gradient (`#2d2d2d` at left to `#a4a4a4` at right, sampled from the photo edges).
 - The photo is a regenerated version of the one in the frame, so the horse and the cyan letters sit slightly differently from the reference. The photo is placed by the trees (same scale as the frame); its top edge is moved up 13 design px so the band is fully covered.
+
+## Call for Entries (built from the original frame, 1440 x 1056 stage, cyan band)
+- Assets: `assets/cfe-1.jpg`, `cfe-2.jpg`, `cfe-3.jpg` (final graded photos, no preview images left) and `assets/cfe-icon-1.svg` (film, 60 x 41), `cfe-icon-2.svg` (sound, 73 x 45), `cfe-icon-3.svg` (video art, 70 x 41).
+- Photos are placed exactly as in the frame (found by image matching, error under 1 px). They already contain the fade to black, so the extra CSS gradient from the preview build was removed.
+- Cards 380 x 621 at left 100 / 530 / 960, top 249. Title and caption are centred on the 1440 stage (so the wider Montserrat fallback cannot shift them); the labels are centred on the design positions with fixed line breaks ("Experimental / Film", "Experimental / Sound", "Video Art").
+- The `i-bars` symbol is no longer used and was removed from the sprite.
