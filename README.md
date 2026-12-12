@@ -108,3 +108,9 @@ All motion is minimal, runs at normal speed (about 0.8 s, ease-out) and is drive
 
 Only `opacity`, `translate` and `scale` are animated (the independent CSS properties, so they never fight with the layout transforms). The banner fitting now keeps a 40 px margin (`DRIFT`) so the drifting photos always reach the screen edges.
 To change speed or distance: `.js [data-r]` in style.css (duration, 28 px rise); amplitudes are the numbers in the `data-px` / `data-py` / `data-sc` attributes in index.html.
+
+## Team (built from the original frame, 1440 x 878 stage)
+- Assets: `assets/team-hoda.jpg` (1080 x 1080, shown 248.1 x 248.1 at left -11.8, top 0.4 in its card), `assets/team-majid.jpg` (resized to 1200 x 1417, shown 363.4 x 429 at left -22.1, top -115.6) and `assets/team-glyph.svg` (the supplied `Object-01.svg` with its white fill changed to black, shown 34.2 x 38.3 at left 162.2, top 267.8 in every card). Photo placements were found by image matching against the frame (under 1 px).
+- Cards 221 x 336 at left 200 / 478 / 756 / 1034, top 271; photo window 221 x 247; "more" button at 648, 686.
+- Names and roles are still the design's placeholders (Hoda Sargordan and Majid Barzegar repeated); the side list repeats the About list as in the frame.
+- Still missing: `assets/team-overlay.png` (the dust texture over the black band, 1440 x 1440, shown at 20 % at top -171). The page is ready for it: add the file under that name and it appears, with its slow scroll drift.

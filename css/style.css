@@ -90,7 +90,7 @@ a:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
 .card .ph .slot{}
 .card .nm{position:absolute;left:7px;top:260px;width:150px;font-size:24px;line-height:22px}
 .card .rl{position:absolute;left:8px;top:307px;font-family:"Montserrat","Mont",sans-serif;font-size:15px;line-height:22px;white-space:nowrap}
-.card .gl{position:absolute;left:162px;top:268px;width:34px;height:38px}
+.card .gl{position:absolute;display:block;left:162.2px;top:267.8px;width:34.2px;height:38.3px}
 
 /* ---------- call for entries ---------- */
 .cfe-card{position:absolute;width:380px;height:621px;overflow:hidden;background:var(--ph);isolation:isolate}
