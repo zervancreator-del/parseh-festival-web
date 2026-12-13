@@ -59,12 +59,15 @@
   });
 
   /* ---- news cards (looped) ---- */
+  /* l = the two headline lines as in the design, w = their widths in the frame (design px), fs = font size.
+     For a real headline with other text, replace l/w with t: 'text' and it wraps on its own. */
+  var PH = ['News headline placeholder', 'goes here, up to three lines'], PW = [329, 322];
   var NEWS = [ /* order = left to right in the design, starting at x = -310 */
-    { d: '00 Mon 2026', t: 'News headline placeholder goes here, up to three lines', img: 'news-5.jpg', x: 44, y: -15, w: 593, h: 334 },
-    { d: '12 Mon 2026', t: 'Exploring the boundaries between sound, image and perception', img: 'news-1.jpg', x: -24, y: -21, w: 587, h: 330 },
-    { d: '06 Mon 2026', t: 'New perspectives emerge through experimental moving images', img: 'news-2.jpg', x: -41, y: -27, w: 479, h: 333 },
-    { d: '23 Mon 2026', t: 'News headline placeholder goes here, up to three lines', img: 'news-3.jpg', x: -18, y: -10, w: 432, h: 321 },
-    { d: '18 Mon 2026', t: 'News headline placeholder goes here, up to three lines', img: 'news-4.jpg', x: -52, y: -1, w: 433, h: 258 }
+    { d: '00 Mon 2026', l: PH, w: PW, fs: 21.5, img: 'news-5.jpg', alt: 'Video installation: two large screens showing a bearded man in profile' },
+    { d: '12 Mon 2026', l: ['Exploring the boundaries between', 'sound, image and perception'], w: [352.5, 305], fs: 20, img: 'news-1.jpg', alt: 'A vintage film projector with two reels' },
+    { d: '06 Mon 2026', l: ['New perspectives emerge through', 'experimental moving images'], w: [348, 293], fs: 20, img: 'news-2.jpg', alt: 'Film still: an eye among layered lights' },
+    { d: '23 Mon 2026', l: PH, w: PW, fs: 21.5, img: 'news-3.jpg', alt: 'Stage light play: a silhouette, a shadow hand and discs of light' },
+    { d: '18 Mon 2026', l: PH, w: PW, fs: 21.5, img: 'news-4.jpg', alt: 'An audience watching a performer and a projected haiku' }
   ];
   var PITCH = 415.5, SET = PITCH * NEWS.length, START = -310;
   var track = document.getElementById('track');
@@ -74,14 +77,32 @@
       var c = document.createElement('a');
       c.className = 'ncard'; c.href = '#news'; c.style.setProperty('--k', i);
       c.style.left = (START - SET + s * SET + i * PITCH) + 'px';
-      c.innerHTML = '<div class="ph"><div class="slot" data-label="' + n.img + ' · ' + n.w + '×' + n.h + '" style="left:' + n.x + 'px;top:' + n.y + 'px;width:' + n.w + 'px;height:' + n.h + 'px"><img data-sc=".05" src="assets/' + n.img + '" alt=""></div></div>' +
-        '<div class="dt">' + n.d + '</div><div class="hd">' + n.t + '</div>';
+      var head = n.t || n.l.map(function (line) { return '<span>' + line + '</span>'; }).join('');
+      c.innerHTML = '<div class="ph"><div class="slot" data-label="' + n.img + '"><img data-sc=".05" src="assets/' + n.img + '" alt="' + n.alt + '"></div></div>' +
+        '<div class="dt">' + n.d + '</div><div class="hd"' + (n.fs ? ' style="font-size:' + n.fs + 'px"' : '') + '>' + head + '</div>';
+      if (s !== 1) { c.tabIndex = -1; c.setAttribute('aria-hidden', 'true'); }   /* the two copies are only for the loop */
       track.appendChild(c); cards.push(c);
       var img = c.querySelector('img'), box = img.parentElement;
       img.addEventListener('load', function () { box.classList.add('ok'); });
       img.addEventListener('error', function () { img.style.display = 'none'; });
     });
   }
+  /* headline lines: adjust the letter spacing so each line is as wide as in the design, with Mont or with the fallback font */
+  function fitHeadlines() {
+    cards.forEach(function (c, i) {
+      var w = NEWS[i % NEWS.length].w;
+      if (!w) return;
+      c.querySelectorAll('.hd span').forEach(function (sp, k) {
+        sp.style.letterSpacing = '0px';
+        var natural = sp.offsetWidth;                        /* layout width, not affected by the page scale */
+        sp.style.letterSpacing = clamp((w[k] - natural) / sp.textContent.length, -1.2, .4).toFixed(3) + 'px';
+      });
+    });
+  }
+  fitHeadlines();
+  if (document.fonts) document.fonts.ready.then(fitHeadlines);
+  window.addEventListener('load', fitHeadlines);
+
   /* news arrows: slide one card at a time; the row is repeated three times, so after each slide it is moved back
      to the middle copy without any visible jump */
   var newsBoost = 0;

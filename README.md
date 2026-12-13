@@ -121,3 +121,9 @@ To change speed or distance: `.js [data-r]` in style.css (duration, 28 px rise);
 - Photo window: left 208, top 203, 524 wide, with the skewed edge measured from the frame: `clip-path: polygon(0 127px, 524px 1px, 524px 660.5px, 0 786px)`.
 - Corner brackets (155, 236 and 686, 807), heading (830, 197) and the two row lists (832, 358 and 832, 678; 64 px pitch, 9 rows) are unchanged and match the frame.
 - File size: the GIF is about 11.7 MB. An animated WebP of the same frames is about 2.9 MB (same look); an MP4 would be smaller still. Swap only if page speed becomes a problem.
+
+## News (built from the original frame, 1440 x 808 stage, white)
+- Assets: `assets/news-1.jpg` (projector), `news-2.jpg` (The Seashell and the Clergyman, 612 x 396), `news-3.jpg` (Bauhaus light play, neutral tone with a curve taken from the frame), `news-4.jpg` (audience and projected haiku), `news-5.jpg` (video installation). Each is cropped to the 397 x 257 photo window (3x, except news-2).
+- Cards 397 x 371, pitch 415.5, first at x -310, top 256. Arrows 45 x 38 at 1313.5 / 1363, top 683.5.
+- Headlines: the two lines and their design widths are in `NEWS` in main.js; letter spacing adjusts so Mont and the fallback both match. For new text use `t: 'headline'` instead of `l` and `w`.
+- Dates, the three placeholder headlines and the card links are still placeholders.
