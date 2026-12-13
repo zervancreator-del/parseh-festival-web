@@ -114,3 +114,10 @@ To change speed or distance: `.js [data-r]` in style.css (duration, 28 px rise);
 - Cards 221 x 336 at left 200 / 478 / 756 / 1034, top 271; photo window 221 x 247; "more" button at 648, 686.
 - Names and roles are still the design's placeholders (Hoda Sargordan and Majid Barzegar repeated); the side list repeats the About list as in the frame.
 - Still missing: `assets/team-overlay.png` (the dust texture over the black band, 1440 x 1440, shown at 20 % at top -171). The page is ready for it: add the file under that name and it appears, with its slow scroll drift.
+
+## Programme (built from the original frame, 1440 x 1139 stage)
+- Assets: `assets/programme.gif` (500 x 888, 40 frames, 100 ms each, loops forever; plays on its own), `assets/programme-still.jpg` (frame 1 of the GIF, shown instead of the animation when the visitor's system asks for reduced motion) and `assets/programme-icon.svg` (supplied `logo-FE.svg`, 102 x 77 at left 1128.5, top 178.5).
+- The GIF is shown 527.1 x 936 at left -2, top -127 inside the photo window (found by matching frame 1 against the design, under 1 px). It loads lazily (`loading="lazy"`), so it does not slow the first screen.
+- Photo window: left 208, top 203, 524 wide, with the skewed edge measured from the frame: `clip-path: polygon(0 127px, 524px 1px, 524px 660.5px, 0 786px)`.
+- Corner brackets (155, 236 and 686, 807), heading (830, 197) and the two row lists (832, 358 and 832, 678; 64 px pitch, 9 rows) are unchanged and match the frame.
+- File size: the GIF is about 11.7 MB. An animated WebP of the same frames is about 2.9 MB (same look); an MP4 would be smaller still. Swap only if page speed becomes a problem.
