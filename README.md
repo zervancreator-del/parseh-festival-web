@@ -127,3 +127,10 @@ To change speed or distance: `.js [data-r]` in style.css (duration, 28 px rise);
 - Cards 397 x 371, pitch 415.5, first at x -310, top 256. Arrows 45 x 38 at 1313.5 / 1363, top 683.5.
 - Headlines: the two lines and their design widths are in `NEWS` in main.js; letter spacing adjusts so Mont and the fallback both match. For new text use `t: 'headline'` instead of `l` and `w`.
 - Dates, the three placeholder headlines and the card links are still placeholders.
+
+## Unified layout (replaces "Layout system" and "Responsive baseline" above)
+- One scale for the whole page, from the hero frame: `--u = min(width/1440, height/960)`. Hero and all sections use the same centred 1440 px container.
+- Guides (design px): frame 55 / 1385, content 204, second column 415. Press **G** to see them.
+- Section spacing: 120 above the title and below the content (footer: 120 above, compact below). `--h` is the section height, `--y` shifts its composition; coordinates inside a section stay the frame's.
+- Anchor links centre a section that is taller than the screen.
+- This replaces the positions listed in the per-section notes above where they differ.

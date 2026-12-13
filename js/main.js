@@ -5,13 +5,14 @@
   var REDUCE = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function clamp(v, a, b) { return Math.min(b, Math.max(a, v)); }
 
-  /* ---- one scale for every fluid section: the 1440 px content column fits the width and the screen height ---- */
-  var MIN_H = 700; /* on very short windows a section may be taller than the screen rather than get unreadably small */
+  /* ---- ONE scale for the whole page, taken from the hero frame (1440 x 960): see the layout notes in style.css ---- */
+  var MIN_H = 640; /* on very short windows a screen may be taller than the window rather than get unreadably small */
   function fit() {
-    var W = root.clientWidth, H = Math.max(window.innerHeight, MIN_H);
-    root.style.setProperty('--c', Math.min(W / 1440, H / 1206).toFixed(4));
+    var W = root.clientWidth, H = hero.clientHeight || Math.max(window.innerHeight, MIN_H);
+    var u = Math.min(W / 1440, H / 960);
+    root.style.setProperty('--u', u.toFixed(4));
     fitHero();
-    fitBanners(W, Math.min(W / 1440, H / 1206));
+    fitBanners(W, u);
   }
 
   /* ---- banners 1 and 2: the photo keeps its design position in the stage; on wide windows it is enlarged (max 1.15)
@@ -39,9 +40,7 @@
   var FOCUS_Y = 0.2; /* 0 = keep the top of the design, 1 = keep the bottom, when the screen is wider than 3:2 */
   function fitHero() {
     var W = hero.clientWidth, H = hero.clientHeight;
-    var s = Math.min(W / 1440, H / 960);         /* text, logo, header */
     var c = Math.max(W / 1440, H / 960);         /* photo: covers the design window */
-    hero.style.setProperty('--s', s.toFixed(4));
     var extra = Math.max(0, 960 * c - H);
     heroSlack = extra * FOCUS_Y + 118 * c;       /* how far the photo can move down before its top edge shows */
     heroPhoto.style.width = (1932 * c) + 'px';
@@ -129,7 +128,8 @@
       var t = id && document.getElementById(id);
       if (!t || a.id === 'nprev' || a.id === 'nnext') { if (a.getAttribute('href') === '#') e.preventDefault(); return; }
       e.preventDefault();
-      window.scrollTo({ top: t.getBoundingClientRect().top + window.pageYOffset, behavior: REDUCE ? 'auto' : 'smooth' });
+      var extra = Math.max(0, t.offsetHeight - window.innerHeight) / 2;   /* a section taller than the screen is centred */
+      window.scrollTo({ top: t.getBoundingClientRect().top + window.pageYOffset + extra, behavior: REDUCE ? 'auto' : 'smooth' });
     });
   });
 
@@ -186,7 +186,10 @@
   }
 
   /* press D to outline the asset slots that are still missing */
-  document.addEventListener('keydown', function (e) { if (e.key === 'd' || e.key === 'D') document.body.classList.toggle('debug'); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'd' || e.key === 'D') document.body.classList.toggle('debug');
+    if (e.key === 'g' || e.key === 'G') document.body.classList.toggle('grid');   /* layout guides */
+  });
 
   window.addEventListener('resize', fit);
   window.addEventListener('load', fit);
