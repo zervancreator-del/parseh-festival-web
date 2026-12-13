@@ -6,8 +6,24 @@
   function clamp(v, a, b) { return Math.min(b, Math.max(a, v)); }
 
   /* ---- ONE scale for the whole page, taken from the hero frame (1440 x 960): see the layout notes in style.css ---- */
+  var MOBILE = window.matchMedia('(max-width:899px), (orientation:portrait) and (max-width:1100px)');
+  function fitMobile(W) {
+    var wide = W >= 600, pad = wide ? 48 : 20, inner = W - 2 * pad;
+    function k(name, v) { root.style.setProperty(name, v.toFixed(4)); }
+    k('--u', 1);
+    k('--k-team', (inner - (wide ? 36 : 12)) / (wide ? 4 : 2) / 221 - .002);
+    k('--k-cfe', Math.min(inner, 400) / 380);
+    k('--k-prog', Math.min(inner, 480) / 524);
+    k('--k-news', Math.min(W * .84, 400) / 397);
+    banner1.style.setProperty('--u', (W / 900).toFixed(4));    /* crop to the lettering */
+    banner2.style.setProperty('--u', (W / 1230).toFixed(4));
+    banner1.style.setProperty('--f', 1); banner2.style.setProperty('--f', 1);
+  }
   var MIN_H = 640; /* on very short windows a screen may be taller than the window rather than get unreadably small */
   function fit() {
+    if (MOBILE.matches) { fitMobile(root.clientWidth); return; }
+    document.body.classList.remove('menu');
+    banner1.style.removeProperty('--u'); banner2.style.removeProperty('--u');
     var W = root.clientWidth, H = hero.clientHeight || Math.max(window.innerHeight, MIN_H);
     var u = Math.min(W / 1440, H / 960);
     root.style.setProperty('--u', u.toFixed(4));
@@ -121,6 +137,17 @@
   document.getElementById('nprev').addEventListener('click', function (e) { e.preventDefault(); step(1); });
   render(false);
 
+  /* ---- mobile menu: the hamburger opens the nav full screen ---- */
+  var burger = document.querySelector('.hburger');
+  function menu(open) { document.body.classList.toggle('menu', open); burger.setAttribute('aria-expanded', String(open)); }
+  burger.addEventListener('click', function (e) {
+    if (!MOBILE.matches) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    menu(!document.body.classList.contains('menu'));
+  }, true);
+  document.querySelectorAll('.hnav a, .hlogo').forEach(function (a) { a.addEventListener('click', function () { menu(false); }); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') menu(false); });
+
   /* ---- anchor links (account for the page scale) ---- */
   document.querySelectorAll('a[href^="#"]').forEach(function (a) {
     a.addEventListener('click', function (e) {
@@ -128,7 +155,7 @@
       var t = id && document.getElementById(id);
       if (!t || a.id === 'nprev' || a.id === 'nnext') { if (a.getAttribute('href') === '#') e.preventDefault(); return; }
       e.preventDefault();
-      var extra = Math.max(0, t.offsetHeight - window.innerHeight) / 2;   /* a section taller than the screen is centred */
+      var extra = MOBILE.matches ? 0 : Math.max(0, t.offsetHeight - window.innerHeight) / 2;   /* a section taller than the screen is centred */
       window.scrollTo({ top: t.getBoundingClientRect().top + window.pageYOffset + extra, behavior: REDUCE ? 'auto' : 'smooth' });
     });
   });
@@ -158,6 +185,10 @@
   var ticking = false;
   function paint() {
     ticking = false;
+    if (MOBILE.matches) {                                     /* no scroll drift on small screens; clear any desktop values */
+      driftItems.forEach(function (it) { it.el.style.translate = ''; it.el.style.scale = ''; });
+      return;
+    }
     var vh = window.innerHeight, y = window.pageYOffset, H = hero.clientHeight;
     /* hero */
     var t = clamp(y / H, 0, 1);

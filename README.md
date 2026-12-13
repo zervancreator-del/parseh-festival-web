@@ -134,3 +134,6 @@ To change speed or distance: `.js [data-r]` in style.css (duration, 28 px rise);
 - Section spacing: 120 above the title and below the content (footer: 120 above, compact below). `--h` is the section height, `--y` shifts its composition; coordinates inside a section stay the frame's.
 - Anchor links centre a section that is taller than the screen.
 - This replaces the positions listed in the per-section notes above where they differ.
+
+## Mobile
+`css/mobile.css` (screens up to 899 px, and portrait up to 1100 px). Card sizes come from `fitMobile()` in main.js. Desktop styles are unchanged.

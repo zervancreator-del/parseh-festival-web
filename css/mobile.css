@@ -1,0 +1,77 @@
+/* Phones and portrait tablets. The desktop layout in style.css is untouched.
+   main.js sets --k (card zoom, from the screen width) and --u for the two banners. */
+@media (max-width:899px), (orientation:portrait) and (max-width:1100px){
+  :root{--pad:20px}
+  .guides,.cue-link,.bracket,.nbtn{display:none!important}
+  /* header + menu */
+  .hbar{position:fixed;left:0;right:0;top:0;width:auto;height:calc(60px + env(safe-area-inset-top,0px));transform:none;translate:none!important;opacity:1!important;z-index:50}
+  .hlogo{left:var(--pad);top:auto;bottom:10px;width:106px;height:40px}
+  .hburger{right:var(--pad);top:auto;bottom:18px}
+  .hnav{display:none;position:fixed;inset:0;width:auto;margin:0;padding:96px var(--pad) 32px;background:#000;flex-direction:column;justify-content:flex-start;overflow:auto;z-index:-1}
+  .menu .hnav{display:flex}
+  .menu{overflow:hidden}
+  .hnav .nav{font-size:30px;line-height:36px;padding:14px 0;border-bottom:1px solid var(--line);opacity:1!important}
+  /* hero */
+  .hero{min-height:600px}
+  .hero>.hero-img{left:0!important;top:0!important;width:100%!important;height:100%!important;object-fit:cover;object-position:47% 0;translate:none!important}
+  .hero::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.85))}
+  .stage{z-index:1;left:0;width:100%;height:auto;transform:none;translate:none!important;opacity:1!important;padding:0 var(--pad) 32px;display:flex;flex-direction:column;align-items:flex-start}
+  .stage>.hero-img{left:-10%!important;top:auto!important;bottom:90px;width:130%!important;height:auto!important;z-index:-1;opacity:.7}
+  .stage>.a,.stage>.btn{position:static!important;height:auto}
+  .stage>.btn{height:64px;width:260px!important}
+  .stage>img.a{width:160px!important}
+  .stage h1{font-size:clamp(30px,9vw,56px)!important;line-height:1.02!important;white-space:normal;margin:8px 0 12px}
+  .stage p{font-size:13px!important;margin-bottom:24px}
+  /* sections */
+  .fl{height:auto}
+  .fl:not(.bn) .fl-stage{position:relative;left:0;top:0;width:100%;height:auto;margin:0;transform:none;padding:72px var(--pad);display:flex;flex-direction:column;align-items:flex-start}
+  .fl:not(.bn) .fl-stage>*{position:static!important;width:auto!important;height:auto!important;max-width:100%}
+  .fl-stage>h2{font-size:38px!important;line-height:42px!important;white-space:normal}
+  .fl-stage>.edition{margin:12px 0 32px}
+  .fl .fl-stage>.btn{position:relative!important;width:100%!important;max-width:340px;height:64px!important;top:0!important;left:0!important;margin:32px auto 0;align-self:center}
+  .bn{height:calc(var(--h) * 1px * var(--u))}
+  .bn-photo{translate:none!important}
+  /* about */
+  #about .fl-stage>.pimg{display:none}
+  #about .fl-stage>h3,#about .about-p{align-self:stretch;background:var(--paper);padding:28px 22px 12px;font-size:40px!important}
+  #about .about-p{font-size:18px!important;line-height:28px;padding:0 22px 32px}
+  .about-p span{display:inline;white-space:normal}
+  /* team */
+  #team .fl-stage{flex-direction:row;flex-wrap:wrap;column-gap:12px;row-gap:12px;align-content:flex-start}
+  #team h2,#team .edition{width:100%!important}
+  #team .vslot{display:none}
+  #team .card{position:relative!important;left:0!important;top:0!important;width:221px!important;height:336px!important;zoom:var(--k-team);max-width:none}
+  /* call for entries */
+  #call .fl-stage{align-items:center}
+  #call h2{order:-2;font-size:44px!important;line-height:48px!important;text-align:center}
+  #call p{order:-1;white-space:normal;margin:12px 0 16px}
+  #call .cfe-card{position:relative!important;left:0!important;top:0!important;width:380px!important;height:621px!important;zoom:var(--k-cfe);max-width:none;margin-top:32px}
+  #call .cfe-lab{margin-top:14px;color:#000}
+  .cfe-card:nth-child(1){order:1}.cfe-lab:nth-child(5){order:2}.cfe-card:nth-child(2){order:3}.cfe-lab:nth-child(6){order:4}.cfe-card:nth-child(3){order:5}.cfe-lab:nth-child(7){order:6}
+  #call .btn{order:7}
+  /* programme */
+  #programme h2{order:-3}
+  #programme .fl-stage>img{order:-2;width:64px!important;margin:12px 0 28px}
+  #programme .programme-photo{order:-1;position:relative!important;left:0!important;top:0!important;width:524px!important;height:788px!important;zoom:var(--k-prog);max-width:none;margin-bottom:-60px}
+  #programme .fl-stage>div.a:not(.programme-photo){align-self:stretch}
+  .row{position:relative;display:block;width:100%;top:0!important}
+  .row svg{left:auto;right:0}
+  /* news: swipe row */
+  #news .fl-stage{padding-left:0;padding-right:0}
+  #news h2,#news .edition{margin-left:var(--pad)}
+  #news .track{order:1;align-self:stretch;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--pad);padding:0 var(--pad);transform:none!important;translate:none!important;scrollbar-width:none}
+  #news .btn{order:2;max-width:calc(100% - 40px)}
+  .track .ncard{display:none;position:relative;flex:none;left:0!important;top:0;zoom:var(--k-news);scroll-snap-align:start}
+  .track .ncard:nth-child(n+6):nth-child(-n+10){display:block}
+  /* contact */
+  #contact .fl-stage>p{margin:14px 0 8px;font-size:13px}
+  #contact .lab{margin-top:24px}
+  #contact .val{font-size:13px;line-height:28px!important}
+  #contact .flogo{order:1;width:220px!important;margin:48px 0 0}
+  #contact [data-r="line"]{order:2;align-self:stretch;height:1px!important;width:100%!important;margin:32px 0 0}
+  #contact .fl-stage>.lab:last-child{order:3;margin-top:16px}
+}
+@media (min-width:600px) and (max-width:899px), (orientation:portrait) and (min-width:600px) and (max-width:1100px){
+  :root{--pad:48px}
+  #programme .fl-stage>div.programme-photo,#about .fl-stage>h3,#about .about-p{align-self:center}
+}
